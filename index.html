@@ -2,149 +2,90 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orbittype Keyboard</title>
 <style>
-    * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100dvh;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: #0b1626;
-    color: white;
-    font-family: Arial, sans-serif;
-  }
-  h1 { margin: 4px 0 10px; font-size: 22px; }
-  #output {
-    width: min(94vw, 520px);
-    min-height: 92px;
-    max-height: 150px;
-    overflow-y: auto;
-    padding: 14px;
-    border-radius: 14px;
-    background: white;
-    color: #111;
-    font-size: 24px;
-    line-height: 1.35;
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-  #output.placeholder { color: #777; font-size: 18px; }
-  #keyboard {
-    position: relative;
-    width: min(94vw, 520px);
-    aspect-ratio: 1;
-    margin-top: 6px;
-  }
-  .letter {
-    position: absolute;
-    width: clamp(36px, 10vw, 48px);
-    height: clamp(36px, 10vw, 48px);
-    padding: 0;
-    transform: translate(-50%, -50%);
-    border: 3px solid transparent;
-    border-radius: 50%;
-    background: transparent;
-    color: white;
-    font-size: clamp(18px, 5vw, 24px);
-    font-weight: 700;
-    touch-action: manipulation;
-  }
-  .letter.hint {
-    border-color: #ffb703;
-    background: rgba(255, 183, 3, 0.16);
-  }
-  .letter:active { background: #24507f; }
-  #numbers {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 36%;
-    transform: translate(-50%, -50%);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
-  }
-  #numbers button {
-    height: clamp(30px, 8vw, 40px);
-    border: 0;
-    border-radius: 10px;
-    background: #1d3557;
-    color: white;
-    font-size: 18px;
-    font-weight: 700;
-    touch-action: manipulation;
-  }
-  #numbers .zero { grid-column: 2; }
-  .controls, .punct {
-    width: min(94vw, 520px);
-    display: flex;
-    gap: 8px;
-  }
-  .controls { margin-top: 2px; }
-  .punct { margin-top: 8px; }
-  .controls button, .punct button {
-    flex: 1;
-    border: 0;
-    border-radius: 12px;
-    background: #1d3557;
-    color: white;
-    font-weight: 700;
-    touch-action: manipulation;
-  }
-  .controls button { height: 52px; font-size: 17px; }
-  .punct button { height: 42px; font-size: 18px; }
-  #space { flex: 2.2; background: #ffb703; color: #111; }
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;padding:12px;display:flex;flex-direction:column;align-items:center;background:#0b1626;color:#fff;font-family:Arial,sans-serif}
+h1{margin:4px 0 10px;font-size:22px}
+#output{width:min(94vw,520px);min-height:92px;padding:14px;border-radius:14px;background:#fff;color:#111;font-size:24px;white-space:pre-wrap;word-break:break-word}
+#output.ph{color:#777;font-size:18px}
+#keyboard{position:relative;width:min(94vw,520px);aspect-ratio:1;margin-top:6px}
+.letter{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border:3px solid transparent;border-radius:50%;background:transparent;color:#fff;font-size:22px;font-weight:700}
+.letter.hint{border-color:#ffb703;background:rgba(255,183,3,.16)}
+#numbers{position:absolute;left:50%;top:50%;width:36%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#numbers button{height:38px;border:0;border-radius:10px;background:#1d3557;color:#fff;font-size:18px;font-weight:700}
+#numbers .zero{grid-column:2}
+.controls,.punct{width:min(94vw,520px);display:flex;gap:8px}
+.controls{margin-top:2px}
+.punct{margin-top:8px}
+.controls button,.punct button{flex:1;border:0;border-radius:12px;background:#1d3557;color:#fff;font-weight:700}
+.controls button{height:52px;font-size:17px}
+.punct button{height:42px;font-size:18px}
+#space{flex:2.2;background:#ffb703;color:#111}
 </style>
 </head>
 <body>
-  <h1>Orbittype</h1>
-  <div id="output" class="placeholder">Tap letters to type</div>
-
-  <div id="keyboard">
-    <div id="numbers"></div>
-  </div>
-
-  <div class="controls">
-    <button id="back">Back</button>
-    <button id="space">SPACE</button>
-    <button id="enter">Enter</button>
-  </div>
-  <div class="punct" id="punct"></div>
-
+<h1>Orbittype</h1>
+<div id="output" class="ph">Tap letters to type</div>
+<div id="keyboard"><div id="numbers"></div></div>
+<div class="controls">
+<button id="back">Back</button>
+<button id="space">SPACE</button>
+<button id="enter">Enter</button>
+</div>
+<div class="punct" id="punct"></div>
 <script>
-const words = `
-about above across act action add afraid after again age ago air all almost alone along already also always am an and animal another answer any anyone anything around ask at away
-back bad ball be because become been before began begin behind believe below beside best better between big bird black blue book both box boy bring brother brown build busy but buy by
-call came can cannot car care carry cat catch center certain change check child city class clean clear close cold color come common complete cook cool correct could count country course cover cry cut
-day decide deep develop did different do dog done door down draw dream drink drive dry duke during
-each early earth east easy eat edge egg eight either else end enemy enough even evening every example eye
-face fact fall family famous far farm fast father feel feet few field file fill final find fine finger fire first fish five fly follow food foot for form found four free friend from front full fun
-game garden gas general get girl give glad go goat good got great green ground group grow guess
-had hair half hand happen happy hard has hat have he head hear heart heat heavy hello help her here high him his history hit hold hole home hope horse hot hour house how huge human hundred hunt hurry hurt
-i ice idea in inch include indicate interest invent is island it its
-job join joy jump just
-keep key keyboard kick kid kill kind king kitchen knee know
-lady lake land language large last late laugh law lay lead leaf learn leave left leg length less let letter life lift light like line list listen little live locate log lonely long look lost lot love low
-machine made main make man many map mark market master may me mean measure meet melody member men middle might mile milk mind minute miss modern moment money month moon more morning most mother motion mount mouth move much music must my
-name nancy nation natural near necessary need neighbor never new next night no north nose note nothing notice now number
-object observe ocean of off offer office often oh oil old on once one only open operate opposite or order organ original other our out over own
-page pair paper paragraph parent park part particular party pass past path pattern pay people perhaps period person phrase pick picture piece pitch place plain plan plane planet play please plural poem point poor popular port pose position possible pound power practice prepare present press pretty print probable problem process produce product proper property protect prove pull push put
-question quick quiet quite
-race radio rail rain raise ran range rather reach read ready real reason receive recent record red region remember repeat reply represent rest result rich ride right ring rise river road rock roll room root rope rose round row rub rule run
-safe said sail same sand save saw say scale school science score sea search season seat second section seed seem select self sell send sense sentence separate serve set settle seven several shall shape share sharp she sheet shell shine ship shoe shop short should shout show side sight sign silent silver similar simple since sing sister sit six size skill skin sleep slip slow small smell smile snow so soft soil soldier solution some son song soon sound south space speak special speed spell spot spread spring square stand star start state station stay steam steel step stick still stone stood stop store story straight strange stream street string strong student study subject substance success such sudden sugar suggest suit summer sun supply support surface surprise swim symbol system
-table tail take talk tall teach team tell temperature ten term test than thank that the their them then there these they thick thin thing think third this those though thought thousand three through throw thus tie time tiny tire to together told tone too took top total touch toward town track trade train travel tree triangle trip trouble truck true try tube turn two type
-under unit until up us use usual
-valley value various verb very view village visit voice vowel
-wait walk wall want war warm was wash watch water wave way we wear weather week weight went were west wet wheel when where which while white who whole whose why wide wife wild will win window wing winter wire wish with woman women wonder wood word work world would write written wrong
-yard year yellow yes yet you young your zero zoo molly tim
-`.trim().split(/\s+/);
-
-const transitions = {
-  a:"nrlstcdmpb", b:"ealoiruy", c:"oaehlrtiu", d:"eaioruy",
-  e:"rndsltacmp", f:"oaeilrtu", g:"eaoilrhu", h:"eaoi",
-  i:"nstmtclrv", j:"uoae", k:"eiy", l:"eaiolyd",
-  m:"eaopiuy", n:"gdeost
+var text="";
+var output=document.getElementById("output");
+var keyboard=document.getElementById("keyboard");
+var buttons={};
+var next={a:"nrlst",b:"ealo",c:"oaehl",d:"eaior",e:"rndsl",f:"oaeil",g:"eaoil",h:"eaoi",i:"nstmc",j:"uoae",k:"eiy",l:"eaiol",m:"eaopi",n:"gdeos",o:"nfrut",p:"leaoi",q:"u",r:"eaois",s:"teaoi",t:"heaoi",u:"nrslp",v:"eaior",w:"haeio",x:"ptc",y:"oea",z:"eao"};
+function render(){
+output.textContent=text||"Tap letters to type";
+output.className=text?"":"ph";
+for(var k in buttons){buttons[k].classList.remove("hint");}
+if(!text)return;
+var last=text.slice(-1).toLowerCase();
+var list=next[last]||(last===" "?"taswi":"");
+for(var i=0;i<list.length;i++){
+var b=buttons[list[i].toUpperCase()];
+if(b)b.classList.add("hint");
+}
+}
+function add(v){text+=v;render();}
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function(ch,i){
+var b=document.createElement("button");
+b.className="letter";
+b.textContent=ch;
+var a=(-90+i*360/26)*Math.PI/180;
+b.style.left=(50+43.5*Math.cos(a))+"%";
+b.style.top=(50+43.5*Math.sin(a))+"%";
+b.onclick=function(){add(ch.toLowerCase());};
+keyboard.appendChild(b);
+buttons[ch]=b;
+});
+[1,2,3,4,5,6,7,8,9,0].forEach(function(n){
+var b=document.createElement("button");
+b.textContent=n;
+if(n===0)b.className="zero";
+b.onclick=function(){add(String(n));};
+document.getElementById("numbers").appendChild(b);
+});
+[".",",","?","'"].forEach(function(ch){
+var b=document.createElement("button");
+b.textContent=ch;
+b.onclick=function(){add(ch);};
+document.getElementById("punct").appendChild(b);
+});
+var clear=document.createElement("button");
+clear.textContent="Clear";
+clear.onclick=function(){text="";render();};
+document.getElementById("punct").appendChild(clear);
+document.getElementById("back").onclick=function(){text=text.slice(0,-1);render();};
+document.getElementById("space").onclick=function(){if(text&&text.slice(-1)!==" ")add(" ");};
+document.getElementById("enter").onclick=function(){add(String.fromCharCode(10));};
+render();
+</script>
+</body>
+</html>
